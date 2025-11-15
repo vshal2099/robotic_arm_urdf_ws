@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<robot name="simple_3link_arm_with_gripper" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ============ MATERIALS ============ -->
+  <material name="gray"><color rgba="0.5 0.5 0.5 1.0"/></material>
+  <material name="blue"><color rgba="0 0 1 1"/></material>
+  <material name="green"><color rgba="0 1 0 1"/></material>
+  <material name="red"><color rgba="1 0 0 1"/></material>
+  <material name="yellow"><color rgba="1 1 0 1"/></material>
+  <material name="silver"><color rgba="0.75 0.75 0.75 1.0"/></material>
+
+  <!-- ============ WORLD → BASE LINK ============ -->
+  <link name="world"/>
+
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+  </joint>
+
+  <!-- ============ BASE LINK ============ -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.1" length="0.1"/></geometry>
+      <material name="gray"/>
+    </visual>
+  </link>
+
+  <!-- ============ LINK 1 ============ -->
+  <link name="link_1">
+    <visual>
+      <origin xyz="0 0 0.5"/>
+      <geometry><cylinder radius="0.05" length="1.0"/></geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <joint name="joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link_1"/>
+    <origin xyz="0 0 0.05"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="1"/>
+  </joint>
+
+  <!-- ============ LINK 2 ============ -->
+  <link name="link_2">
+    <visual>
+      <origin xyz="0 0 0.4"/>
+      <geometry><cylinder radius="0.04" length="0.8"/></geometry>
+      <material name="green"/>
+    </visual>
+  </link>
+
+  <joint name="joint_2" type="revolute">
+    <parent link="link_1"/>
+    <child link="link_2"/>
+    <origin xyz="0 0 1.0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="1"/>
+  </joint>
+
+  <!-- ============ LINK 3 ============ -->
+  <link name="link_3">
+    <visual>
+      <origin xyz="0 0 0.3"/>
+      <geometry><cylinder radius="0.03" length="0.6"/></geometry>
+      <material name="red"/>
+    </visual>
+  </link>
+
+  <joint name="joint_3" type="revolute">
+    <parent link="link_2"/>
+    <child link="link_3"/>
+    <origin xyz="0 0 0.8"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="1"/>
+  </joint>
+
+  <!-- ============ GRIPPER ============ -->
+  <link name="gripper_base">
+    <visual>
+      <origin xyz="0 0 0.2"/>
+      <geometry><box size="0.1 0.1 0.2"/></geometry>
+      <material name="yellow"/>
+    </visual>
+  </link>
+
+  <joint name="joint_gripper" type="fixed">
+    <parent link="link_3"/>
+    <child link="gripper_base"/>
+    <origin xyz="0 0 0.6"/>
+  </joint>
+
+  <link name="finger_left">
+    <visual>
+      <origin xyz="0.03 0 0.15"/>
+      <geometry><box size="0.02 0.03 0.3"/></geometry>
+      <material name="silver"/>
+    </visual>
+  </link>
+
+  <joint name="left_finger_joint" type="revolute">
+    <parent link="gripper_base"/>
+    <child link="finger_left"/>
+    <origin xyz="0.05 0 0.1"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0.04" effort="1" velocity="1"/>
+  </joint>
+
+  <link name="finger_right">
+    <visual>
+      <origin xyz="-0.03 0 0.15"/>
+      <geometry><box size="0.02 0.03 0.3"/></geometry>
+      <material name="silver"/>
+    </visual>
+  </link>
+
+  <joint name="right_finger_joint" type="revolute">
+    <parent link="gripper_base"/>
+    <child link="finger_right"/>
+    <origin xyz="-0.05 0 0.1"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0.04" effort="1" velocity="1"/>
+  </joint>
+
+</robot>
